@@ -2,6 +2,8 @@
 
 A porter at your door when the train stops. Say which coach you're in and how many bags you have. Porters at the station see it, say yes, and you see their names and badge numbers before you arrive.
 
+**Open it:** https://cooliebooking.vercel.app
+
 ![Paper cutout porters carrying suitcases beside a train](frontend/public/og.jpg)
 
 ## How it works
@@ -11,6 +13,8 @@ A porter at your door when the train stops. Say which coach you're in and how ma
 **Porters** sign on with a station, a name and a badge number. They see who's arriving next and can take a job, drop out or mark the bags as delivered.
 
 Both sides update by themselves.
+
+**Below the form,** scrolling walks a passenger and a porter from the window seat to the auto outside, and a small demo shows one booking from both sides. The demo runs the same rules as the real desk.
 
 ## What's private
 
@@ -43,10 +47,12 @@ If the server can't be reached, the page says so and becomes a practice desk tha
 | `backend/store.js` | Saves to MongoDB when there is one |
 | `frontend/public/station.js` | Draws the train, the porters and the bags |
 | `frontend/public/office.js` | Talks to the server, or runs the practice desk |
+| `frontend/public/more.js` | The station clock, the walk to the road and the two-sided demo |
+| `frontend/public/walk/` | The paper pieces the walk is built from |
 
 ## Putting it online
 
-- **Pages (Netlify):** folder `frontend`, build command `npm run build`, publish `build`.
+- **Pages (Vercel):** import the repository. `vercel.json` has the settings, and every push to `main` goes live.
 - **Server (Render):** folder `backend`, build command `npm install`, start command `npm start`. `MONGO_URI` goes in the environment settings.
 
 The server's address is in the `booking-server` tag at the top of each page.

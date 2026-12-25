@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>For porters | Coolie Booking</title>
   <meta name="description" content="See which passengers at your station need a hand, take the job and find their coach before the train stops.">
-  <link rel="canonical" href="https://cooliebookingservice.netlify.app/porter.html">
+  <link rel="canonical" href="https://cooliebooking.vercel.app/porter.html">
   <meta name="theme-color" content="#1e1c22">
   <meta property="og:type" content="website">
   <meta property="og:title" content="For porters | Coolie Booking">
   <meta property="og:description" content="See which passengers at your station need a hand, take the job and find their coach before the train stops.">
-  <meta property="og:url" content="https://cooliebookingservice.netlify.app/porter.html">
-  <meta property="og:image" content="https://cooliebookingservice.netlify.app/og.jpg">
+  <meta property="og:url" content="https://cooliebooking.vercel.app/porter.html">
+  <meta property="og:image" content="https://cooliebooking.vercel.app/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="roof paper p-purple on-dark"><div class="bar"><a class="brand" href="./"><img src="icon.svg" alt="" width="40" height="40">Coolie Booking</a><nav aria-label="Main"><a href="./">Book</a><a href="porter.html" aria-current="page">For porters</a></nav></div></header><div class="trim" aria-hidden="true"></div>
   <main id="main">
-    <div id="sign-on"><section class="hero"><div class="say"><h1>Who needs a hand?</h1></div><div id="scene" class="scene"></div></section>
+    <div id="sign-on"><section class="hero"><div class="say"><h1>Who needs a hand?</h1></div><div class="town" aria-hidden="true"></div><div id="scene" class="scene"></div></section>
       <form id="on" class="arm arm-in paper p-tan on-paper" novalidate><h2>Sign on</h2><p><label for="station">Station</label><select id="station" name="station"><option value="">Choose a station</option></select></p><p><label for="name">Your name</label><input id="name" name="name" maxlength="40" autocomplete="name"></p><p><label for="badge">Badge number</label><input id="badge" name="badge" maxlength="8" autocomplete="off"></p><p id="error" role="alert"></p><button class="btn">Show me the jobs</button></form></div>
     <div id="work" class="desk" hidden><section><h2 class="duty">On duty</h2><div class="plate paper p-tan on-paper"><span>Porter</span><b id="badge-n"></b><i id="me"></i></div><p id="where"></p><button class="link" id="off" type="button">Sign off</button></section>
       <section id="board" class="board paper p-black on-dark"><h2 tabindex="-1">Arriving next</h2><p id="note" role="status"></p><ul id="jobs"></ul><p id="none">Nobody needs a porter here right now. New bookings appear by themselves.</p></section></div>

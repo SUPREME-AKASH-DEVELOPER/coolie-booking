@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Coolie Booking: a porter at your door when the train stops</title>
   <meta name="description" content="Say which coach you’re in and how many bags you have. Porters at the station see it, say yes, and you see their names and badge numbers before you arrive.">
-  <link rel="canonical" href="https://cooliebookingservice.netlify.app/">
+  <link rel="canonical" href="https://cooliebooking.vercel.app/">
   <meta name="theme-color" content="#1e1c22">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Coolie Booking: a porter at your door when the train stops">
   <meta property="og:description" content="Say which coach you’re in and how many bags you have. Porters at the station see it, say yes, and you see their names and badge numbers before you arrive.">
-  <meta property="og:url" content="https://cooliebookingservice.netlify.app/">
-  <meta property="og:image" content="https://cooliebookingservice.netlify.app/og.jpg">
+  <meta property="og:url" content="https://cooliebooking.vercel.app/">
+  <meta property="og:image" content="https://cooliebooking.vercel.app/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -21,14 +21,14 @@
   <link rel="preload" href="paper/mukta-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="paper/paper.css">
   <link rel="stylesheet" href="style.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","applicationCategory":"TravelApplication","operatingSystem":"Any","name":"Coolie Booking","url":"https://cooliebookingservice.netlify.app/","description":"Say which coach you’re in and how many bags you have. Porters at the station see it, say yes, and you see their names and badge numbers before you arrive.","author":{"@type":"Person","name":"Akash Lakhwan","url":"https://akash-portfolio-ashy.vercel.app/"}}</script><!--/head-->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","applicationCategory":"TravelApplication","operatingSystem":"Any","name":"Coolie Booking","url":"https://cooliebooking.vercel.app/","description":"Say which coach you’re in and how many bags you have. Porters at the station see it, say yes, and you see their names and badge numbers before you arrive.","author":{"@type":"Person","name":"Akash Lakhwan","url":"https://akash-portfolio-ashy.vercel.app/"}}</script><!--/head-->
   <meta name="booking-server" content="https://coolie-booking-service.onrender.com">
 </head>
 <body class="paper p-table">
   <a class="skip" href="#main">Skip to content</a>
   <header class="roof paper p-purple on-dark"><div class="bar"><a class="brand" href="./"><img src="icon.svg" alt="" width="40" height="40">Coolie Booking</a><nav aria-label="Main"><a href="./" aria-current="page">Book</a><a href="porter.html">For porters</a></nav></div></header><div class="trim" aria-hidden="true"></div>
   <main id="main">
-    <section class="hero" id="top"><div class="say"><h1>A porter at your door when the train stops</h1></div><div id="scene" class="scene"></div></section>
+    <section class="hero" id="top"><div class="say"><h1>A porter at your door when the train stops</h1></div><img class="moon" src="paper/moon.webp" width="400" height="400" alt=""><div class="town" aria-hidden="true"></div><div id="clock" class="clock" aria-hidden="true"><svg viewBox="0 -90 120 206"><path d="M42-400V14M78-400V14" stroke="#4b4454" stroke-width="6"/><circle cx="60" cy="60" r="56" fill="#5a209f"/><circle cx="60" cy="60" r="56" fill="none" stroke="#7a35c9" stroke-width="3"/><circle cx="60" cy="60" r="47" fill="#fbf1de"/><path d="M60 15v9" transform="rotate(0 60 60)" stroke="#1d1420" stroke-width="5"/><path d="M60 17v5" transform="rotate(30 60 60)" stroke="#1d1420" stroke-width="2.5"/><path d="M60 17v5" transform="rotate(60 60 60)" stroke="#1d1420" stroke-width="2.5"/><path d="M60 15v9" transform="rotate(90 60 60)" stroke="#1d1420" stroke-width="5"/><path d="M60 17v5" transform="rotate(120 60 60)" stroke="#1d1420" stroke-width="2.5"/><path d="M60 17v5" transform="rotate(150 60 60)" stroke="#1d1420" stroke-width="2.5"/><path d="M60 15v9" transform="rotate(180 60 60)" stroke="#1d1420" stroke-width="5"/><path d="M60 17v5" transform="rotate(210 60 60)" stroke="#1d1420" stroke-width="2.5"/><path d="M60 17v5" transform="rotate(240 60 60)" stroke="#1d1420" stroke-width="2.5"/><path d="M60 15v9" transform="rotate(270 60 60)" stroke="#1d1420" stroke-width="5"/><path d="M60 17v5" transform="rotate(300 60 60)" stroke="#1d1420" stroke-width="2.5"/><path d="M60 17v5" transform="rotate(330 60 60)" stroke="#1d1420" stroke-width="2.5"/><g class="h"><path d="M60 66V33" stroke="#1d1420" stroke-width="7"/></g><g class="m"><path d="M60 68V21" stroke="#1d1420" stroke-width="5"/></g><g class="s"><path d="M60 72V19" stroke="#b23a68" stroke-width="2"/></g><circle cx="60" cy="60" r="5" fill="#1d1420"/></svg></div><div id="scene" class="scene"></div></section>
     <form id="book" class="ticket" novalidate>
       <div class="half paper p-beige on-paper"><h2>Your train</h2>
         <div class="grid"><p class="wide"><label for="station">Station you’re arriving at</label><select id="station" name="station"><option value="">Choose a station</option></select></p>
@@ -45,9 +45,32 @@
       <div class="half stub paper p-pink on-paper"><p class="big" id="left"></p><p id="left-l"></p><p class="code">Ticket <b id="code"></b></p><button class="btn" id="again">Book again</button><button class="link" id="cancel">Cancel the booking</button></div>
     </section>
     <p id="error" role="alert"></p><p id="sign" class="sign" role="status"></p>
+    <div class="tear" style="--c:#1b0d2e" aria-hidden="true"></div>
+    <section id="walk" class="walk" aria-labelledby="walk-h">
+      <div class="w-stage paper">
+        <div class="w-say"><h2 id="walk-h">From your seat to the road</h2>
+          <ol><li class="on"><h3>Book from your seat</h3><p>Say which coach you’re in and how many bags you have. Do it 12 hours ahead, or five minutes before you pull in.</p></li><li><h3>Someone says yes</h3><p>Their name and badge number appear on your ticket, so you know who to look for.</p></li><li><h3>They’re at your door</h3><p>The board gives them your coach and your name. You don’t have to find anyone.</p></li><li><h3>They carry, you walk</h3><p>Past the tea stall, round the stairs and out, with nothing in your hands but your phone.</p></li><li><h3>Out to the road</h3><p>Agree the price before you start walking. This page doesn’t take payment.</p></li></ol></div>
+        <div class="w-view" aria-hidden="true"><img class="w-moon" src="paper/moon.webp" width="400" height="400" alt="" loading="lazy"><div class="w-far"><img src="paper/town.webp" width="4160" height="448" alt="" loading="lazy"></div>
+          <div class="w-world"><img src="walk/walk0.webp" alt="" loading="lazy"><img src="walk/walk1.webp" alt="" loading="lazy"><img src="walk/walk2.webp" alt="" loading="lazy"><img src="walk/walk3.webp" alt="" loading="lazy">
+            <div class="w-o"><div class="w-seat"><img src="walk/seat.webp" alt="" loading="lazy"><img class="w-sits" src="walk/sits.webp" alt="" loading="lazy"></div>
+              <div class="w-p w-she"><img class="leg-l" src="walk/herlegl.webp" alt="" loading="lazy"><img class="leg-r" src="walk/herlegr.webp" alt="" loading="lazy"><img class="torso" src="walk/herbody.webp" alt="" loading="lazy"></div>
+              <div class="w-p w-he"><img class="leg-l" src="walk/hislegl.webp" alt="" loading="lazy"><img class="leg-r" src="walk/hislegr.webp" alt="" loading="lazy"><img class="torso" src="walk/hisbody.webp" alt="" loading="lazy"><div class="w-tag paper p-beige on-paper"><b>47</b><span>Ramesh<br>is coming</span></div></div>
+              <img class="w-p w-b1" src="walk/bag1.webp" alt="" loading="lazy"><img class="w-p w-b2" src="walk/bag2.webp" alt="" loading="lazy"><img class="w-p w-leaf" src="walk/leaf.webp" alt="" loading="lazy"></div></div></div>
+      </div>
+    </section>
+    <section id="both" class="both" aria-labelledby="both-h">
+      <div class="both-say"><h2 id="both-h">The board never shows your name</h2><p>Every porter at the station sees your coach, your train and your bags. Only the one who says yes learns who to ask for. Press the button and watch both sides change.</p></div>
+      <div class="sides"><div class="side"><h3>What you see</h3><div class="slip"><div class="slip-a paper p-beige on-paper"><p id="b-state" class="slip-state" aria-live="polite"></p><p class="slip-who"><b id="b-badge"></b><span id="b-name"></span></p></div><div class="slip-b paper p-pink on-paper"><p>Coach <b>B2</b></p><p>Bags <b>2</b></p></div></div></div>
+        <div class="side"><h3>What porters see</h3><div class="wall paper p-black on-dark"><p id="b-time" class="time"></p><div><p id="b-coach" class="where"></p><p id="b-load"></p><p class="ask"><span id="b-who"></span><i class="strip paper p-tan on-paper" aria-hidden="true">Hidden</i></p></div><button type="button" class="btn" id="b-go"></button></div></div></div>
+    </section>
+    <section class="last">
+      <div class="notice paper p-tan on-paper"><h2>Before anyone lifts a bag</h2><ul><li><b>Find the rate list.</b> Each railway zone sets what porters charge, and the list is put up at the station.</li><li><b>Look for the badge.</b> Station porters are licensed, and the badge has a number.</li><li><b>Remember the name and number.</b> If you’re overcharged in Delhi, those are the details the station manager needs.</li></ul><p class="from">From a <a href="https://www.business-standard.com/article/government-press-release/guidelines-for-rauilway-coolies-114122300031_1.html">railway ministry note</a> and <a href="https://www.governancenow.com/news/regular-story/delhi-porters-bound-rate-card">Governance Now</a>.</p></div>
+      <div class="call"><img src="walk/hisbody.webp" width="440" height="660" alt="" loading="lazy"><div class="call-in paper p-purple on-dark"><h2>Are you a porter?</h2><p>Sign on with your station and badge number. You’ll see who’s arriving next and which coach to stand at.</p><a class="btn" href="porter.html">Open the porters’ board</a></div></div>
+    </section>
     <dialog id="sure" class="paper p-beige on-paper" aria-labelledby="sure-t"><form method="dialog"><h2 id="sure-t">Cancel the booking?</h2><p>Porters who said yes will see that it’s gone.</p><button class="btn" value="yes">Cancel it</button><button class="link" value="">Keep it</button></form></dialog>
   </main>
   <footer><p>A learning project. No real porters are waiting, so please don’t rely on it at a station.</p><p>Made by <a href="https://akash-portfolio-ashy.vercel.app/">Akash Lakhwan</a>. Code on <a href="https://github.com/SUPREME-AKASH-DEVELOPER/coolie-booking">GitHub</a>.</p></footer>
   <script type="module" src="book.js"></script>
+  <script type="module" src="more.js"></script>
 </body>
 </html>

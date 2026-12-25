@@ -19,4 +19,4 @@ function show() {
 }
 const look = async () => { const m = mine; if (!m) return; try { const got = await office.see(m.id, m.key); if (mine !== m) return; b = got; show(); } catch (x) { if (mine !== m) return; if (x.status === 404 || x.status === 403) { if (office.mode === m.mode) { $("#error").textContent = b ? x.message : ""; drop(); } } } };
 $("#cancel").addEventListener("click", () => $("#sure").showModal()); $("#sure").addEventListener("close", async (e) => { if (e.target.returnValue !== "yes") return; e.target.returnValue = ""; try { await office.cancel(mine.id, mine.key); drop(); $("#error").textContent = "Cancelled. The porters have been told."; } catch (x) { $("#state").textContent = x.message; } }); $("#again").addEventListener("click", drop);
-listen(look); setInterval(() => { if (b) show(); else count(); }, 15_000); count(); paint(); void look(); document.fonts?.ready.then(paint);
+addEventListener("resize", paint); listen(look); setInterval(() => { if (b) show(); else count(); }, 15_000); count(); paint(); void look(); document.fonts?.ready.then(paint);
