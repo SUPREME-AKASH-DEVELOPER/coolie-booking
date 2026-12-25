@@ -1,79 +1,60 @@
-# Coolie Booking Service  
+# Coolie Booking
 
-🚆 A web-based coolie booking service that allows passengers to book coolies at train stations conveniently.  
+A porter at your door when the train stops. Say which coach you're in and how many bags you have. Porters at the station see it, say yes, and you see their names and badge numbers before you arrive.
 
-## 🛠 Tech Stack  
-- **Frontend**: React.js, Tailwind CSS  
-- **Backend**: Node.js, Express.js  
-- **Database**: MongoDB  
-- **Real-time Updates**: Socket.io  
+![Paper cutout porters carrying suitcases beside a train](frontend/public/og.jpg)
 
-## 🌍 Live Demo  
-- **Frontend**: [Coolie Booking Service](https://cooliebookingservice.netlify.app/)  
-- **Backend**: [Coolie Booking API](https://coolie-booking-service.onrender.com)  
+## How it works
 
-## 📂 Project Structure  
+**Passengers** fill in a ticket. The platform changes as they type: the coach letter appears on the train, and porters line up with the bags on their heads. After booking, the porters are blank paper until a real one says yes.
+
+**Porters** sign on with a station, a name and a badge number. They see who's arriving next and can take a job, drop out or mark the bags as delivered.
+
+Both sides update by themselves.
+
+## What's private
+
+- The porters' board shows the train, coach and number of bags. It never shows the passenger's name.
+- A porter sees the name only after taking the job.
+- Only the browser that made a booking can open or cancel it.
+- Bookings are removed half an hour after the train arrives.
+
+## Run it
+
+You need Node 20 or newer.
+
+```bash
+cd backend
+npm install
+npm start        # pages and server on http://localhost:5000
+npm test
 ```
-/coolie-booking
-│-- /frontend   # React.js frontend
-│-- /backend    # Node.js backend
-│-- README.md   # Documentation
-```  
 
-## 🚀 Getting Started  
+Bookings are kept in memory. To keep them through a restart, copy `backend/.env.example` to `backend/.env` and add a MongoDB address. Never commit that file.
 
-### 1️⃣ Clone the Repository  
-```bash
-git clone https://github.com/SUPREME-AKASH-DEVELOPER/coolie-booking.git  
-cd coolie-booking  
-```  
+If the server can't be reached, the page says so and becomes a practice desk that keeps bookings in your browser. Open the porters' page in a second tab to try both sides.
 
-### 2️⃣ Install Dependencies  
+## What's where
 
-#### Backend  
-```bash
-cd backend  
-npm install  
-```  
+| File | What it does |
+| --- | --- |
+| `backend/desk.js` | Every booking rule. The page has a copy, and a test checks they match |
+| `backend/app.js` | The server and its live updates |
+| `backend/store.js` | Saves to MongoDB when there is one |
+| `frontend/public/station.js` | Draws the train, the porters and the bags |
+| `frontend/public/office.js` | Talks to the server, or runs the practice desk |
 
-#### Frontend  
-```bash
-cd ../frontend  
-npm install  
-```  
+## Putting it online
 
-### 3️⃣ Start the Application  
+- **Pages (Netlify):** folder `frontend`, build command `npm run build`, publish `build`.
+- **Server (Render):** folder `backend`, build command `npm install`, start command `npm start`. `MONGO_URI` goes in the environment settings.
 
-#### Run Backend Server  
-```bash
-cd backend  
-node server.js  
-```  
+The server's address is in the `booking-server` tag at the top of each page.
 
-#### Run Frontend  
-```bash
-cd frontend  
-npm start  
-```  
+## Limits
 
-## 🌟 Features  
-✅ Book a coolie online  
-⚡ Real-time booking updates  
-📋 View active bookings  
-🔒 Secure data handling  
+This is a learning project. Anyone can sign on as a porter, so a real station would have to check the badge numbers. It doesn't handle prices or payment.
 
-## 🤝 Contributing  
-Pull requests are welcome! Please follow these steps:  
-1. Fork the repository  
-2. Create a new branch (`git checkout -b feature-branch`)  
-3. Commit changes (`git commit -m 'Added new feature'`)  
-4. Push to your fork (`git push origin feature-branch`)  
-5. Create a pull request
+---
 
-## Picture:
-![Screenshot 2025-03-02 143216](https://github.com/user-attachments/assets/9a4e7192-a8ff-4350-a272-d75cf9bf75e6)
-
-## 📜 License  
-This project is licensed under the MIT License.  
-
-Happy Coding! 🚀  
+Made by [Akash Lakhwan](https://akash-portfolio-ashy.vercel.app/)

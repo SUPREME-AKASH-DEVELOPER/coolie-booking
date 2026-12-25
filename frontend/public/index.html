@@ -1,43 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Web site created using create-react-app"
-    />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
-
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>React App</title>
-  </head>
-  <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
-  </body>
+<head>
+  <!--head--><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coolie Booking: a porter at your door when the train stops</title>
+  <meta name="description" content="Say which coach you’re in and how many bags you have. Porters at the station see it, say yes, and you see their names and badge numbers before you arrive.">
+  <link rel="canonical" href="https://cooliebookingservice.netlify.app/">
+  <meta name="theme-color" content="#1e1c22">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Coolie Booking: a porter at your door when the train stops">
+  <meta property="og:description" content="Say which coach you’re in and how many bags you have. Porters at the station see it, say yes, and you see their names and badge numbers before you arrive.">
+  <meta property="og:url" content="https://cooliebookingservice.netlify.app/">
+  <meta property="og:image" content="https://cooliebookingservice.netlify.app/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="paper/khand.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="paper/mukta-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="paper/mukta-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="paper/paper.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","applicationCategory":"TravelApplication","operatingSystem":"Any","name":"Coolie Booking","url":"https://cooliebookingservice.netlify.app/","description":"Say which coach you’re in and how many bags you have. Porters at the station see it, say yes, and you see their names and badge numbers before you arrive.","author":{"@type":"Person","name":"Akash Lakhwan","url":"https://akash-portfolio-ashy.vercel.app/"}}</script><!--/head-->
+  <meta name="booking-server" content="https://coolie-booking-service.onrender.com">
+</head>
+<body class="paper p-table">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="roof paper p-purple on-dark"><div class="bar"><a class="brand" href="./"><img src="icon.svg" alt="" width="40" height="40">Coolie Booking</a><nav aria-label="Main"><a href="./" aria-current="page">Book</a><a href="porter.html">For porters</a></nav></div></header><div class="trim" aria-hidden="true"></div>
+  <main id="main">
+    <section class="hero" id="top"><div class="say"><h1>A porter at your door when the train stops</h1></div><div id="scene" class="scene"></div></section>
+    <form id="book" class="ticket" novalidate>
+      <div class="half paper p-beige on-paper"><h2>Your train</h2>
+        <div class="grid"><p class="wide"><label for="station">Station you’re arriving at</label><select id="station" name="station"><option value="">Choose a station</option></select></p>
+        <p><label for="train">Train number</label><input id="train" name="train" inputmode="numeric" maxlength="6" placeholder="12951" autocomplete="off"></p><p><label for="coach">Coach</label><input id="coach" name="coach" maxlength="5" placeholder="B2" autocomplete="off" autocapitalize="characters" spellcheck="false"></p>
+        <p class="wide"><label for="name">Your name</label><input id="name" name="name" maxlength="40" autocomplete="name"></p></div></div>
+      <div class="half stub paper p-pink on-paper"><h2>Your bags</h2>
+        <div class="count"><span>Bags</span><button type="button" data-step="bags" data-by="-1" aria-label="One bag fewer">−</button><output id="bags-n" aria-live="polite">3</output><button type="button" data-step="bags" data-by="1" aria-label="One more bag">+</button><input type="hidden" name="bags" value="3"></div>
+        <div class="count"><span>Porters</span><button type="button" data-step="porters" data-by="-1" aria-label="One porter fewer">−</button><output id="porters-n" aria-live="polite">2</output><button type="button" data-step="porters" data-by="1" aria-label="One more porter">+</button><input type="hidden" name="porters" value="2"></div>
+        <p class="mins"><label for="minutes">Minutes until you arrive</label><input id="minutes" name="minutes" inputmode="numeric" maxlength="3" value="30" autocomplete="off"><span id="at"></span></p>
+        <button class="btn" id="go">Book the porters</button></div>
+    </form>
+    <section id="ticket" class="ticket done" tabindex="-1" aria-label="Your booking" hidden>
+      <div class="half paper p-beige on-paper"><h2 id="state" aria-live="polite"></h2><dl><div><dt>Station</dt><dd id="station-t"></dd></div><div><dt>Train</dt><dd id="train-t"></dd></div><div><dt>Coach</dt><dd id="coach-t"></dd></div><div><dt>Carrying</dt><dd id="load"></dd></div></dl><ul id="team"></ul></div>
+      <div class="half stub paper p-pink on-paper"><p class="big" id="left"></p><p id="left-l"></p><p class="code">Ticket <b id="code"></b></p><button class="btn" id="again">Book again</button><button class="link" id="cancel">Cancel the booking</button></div>
+    </section>
+    <p id="error" role="alert"></p><p id="sign" class="sign" role="status"></p>
+    <dialog id="sure" class="paper p-beige on-paper" aria-labelledby="sure-t"><form method="dialog"><h2 id="sure-t">Cancel the booking?</h2><p>Porters who said yes will see that it’s gone.</p><button class="btn" value="yes">Cancel it</button><button class="link" value="">Keep it</button></form></dialog>
+  </main>
+  <footer><p>A learning project. No real porters are waiting, so please don’t rely on it at a station.</p><p>Made by <a href="https://akash-portfolio-ashy.vercel.app/">Akash Lakhwan</a>. Code on <a href="https://github.com/SUPREME-AKASH-DEVELOPER/coolie-booking">GitHub</a>.</p></footer>
+  <script type="module" src="book.js"></script>
+</body>
 </html>
