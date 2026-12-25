@@ -2,7 +2,7 @@
 
 A porter at your door when the train stops. Say which coach you're in and how many bags you have. Porters at the station see it, say yes, and you see their names and badge numbers before you arrive.
 
-**Open it:** https://coolie-booking-service.onrender.com
+**Open it:** https://cooliebooking.vercel.app
 
 ![Paper cutout porters carrying suitcases beside a train](frontend/public/og.jpg)
 
